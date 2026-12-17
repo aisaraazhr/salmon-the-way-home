@@ -12,11 +12,12 @@
 <div id="loading"><h1>Salmon</h1><p>The Way Home</p><div id="track"><div id="fill"></div></div><p id="status">Loading...</p></div>
 <button id="fullscreen" aria-label="Enter fullscreen">Full screen</button>
 </main>
+<script src="embedded-audio.js"></script>
 <script>
 const canvas=document.querySelector('#unity-canvas'),loading=document.querySelector('#loading'),statusText=document.querySelector('#status');
 const buildUrl='Build';
 const config={dataUrl:buildUrl+'/{{{ DATA_FILENAME }}}',frameworkUrl:buildUrl+'/{{{ FRAMEWORK_FILENAME }}}',codeUrl:buildUrl+'/{{{ CODE_FILENAME }}}',streamingAssetsUrl:'StreamingAssets',companyName:'Salmon Resilience',productName:'Salmon - The Way Home',productVersion:'1.0',matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,2)};
-const script=document.createElement('script');script.src=buildUrl+'/{{{ LOADER_FILENAME }}}';script.onload=()=>{createUnityInstance(canvas,config,p=>{document.querySelector('#fill').style.width=Math.round(p*100)+'%';statusText.textContent='Loading  '+Math.round(p*100)+'%';}).then(instance=>{window.salmonGame=instance;loading.style.display='none';canvas.focus();window.dispatchEvent(new CustomEvent('salmon-ready'));}).catch(e=>{loading.innerHTML='<div id="error"><h2>The river could not load.</h2><p>Please refresh the page to try again.</p></div>';console.error(e);});};script.onerror=()=>{statusText.textContent='COULD NOT LOAD. PLEASE REFRESH.'};document.body.appendChild(script);
+const script=document.createElement('script');script.src=buildUrl+'/{{{ LOADER_FILENAME }}}';script.onload=()=>{createUnityInstance(canvas,config,p=>{document.querySelector('#fill').style.width=Math.round(p*100)+'%';statusText.textContent='Loading  '+Math.round(p*100)+'%';}).then(instance=>{window.salmonGame=instance;loading.style.display='none';if(!new URLSearchParams(location.search).has("embedded"))if(!new URLSearchParams(location.search).has("embedded"))canvas.focus();window.dispatchEvent(new CustomEvent('salmon-ready'));}).catch(e=>{loading.innerHTML='<div id="error"><h2>The river could not load.</h2><p>Please refresh the page to try again.</p></div>';console.error(e);});};script.onerror=()=>{statusText.textContent='COULD NOT LOAD. PLEASE REFRESH.'};document.body.appendChild(script);
 document.querySelector('#fullscreen').onclick=()=>{if(window.salmonGame)window.salmonGame.SetFullscreen(1);};
 canvas.addEventListener('pointerdown',()=>canvas.focus());
 document.addEventListener('keydown',e=>{if(document.activeElement===canvas&&['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();});

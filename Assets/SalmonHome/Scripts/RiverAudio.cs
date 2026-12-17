@@ -19,8 +19,8 @@ namespace SalmonHome
 
         public void Initialize()
         {
-            MusicGain=PlayerPrefs.GetFloat("salmon.music",.5f); SfxGain=PlayerPrefs.GetFloat("salmon.sfx",.7f);
-            Muted=PlayerPrefs.GetInt("salmon.muted",0)==1;
+            MusicGain=1f; SfxGain=1f;
+            Muted=false;
             foreach(string name in new[]{"music","main_menu","river","splash","stroke","leap","click","bump","tired","checkpoint","home","eagle","waterfall","ending_music"})
                 clips[name]=Resources.Load<AudioClip>("UserAudio/"+name);
             MusicSource=Source("JourneyMusic",true); RiverSource=Source("RiverAmbience",true);
